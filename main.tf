@@ -159,6 +159,14 @@ locals {
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
+    seerr = {
+      name            = "seerr-oci-image"
+      description     = "Security hardened Seerr OCI Image"
+      required_checks = ["required"]
+      renovate        = { automerge_variable = "SEERR_AUTOMERGE" }
+      template        = { owner = "divbast", repository = "oci-image-template" }
+      dhi             = true
+    }
     pisati = {
       name            = "pisati"
       description     = "Pisati: a secure, minimalist, federated blogging platform"
