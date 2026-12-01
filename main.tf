@@ -167,6 +167,22 @@ locals {
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
+    chromium = {
+      name            = "chromium-oci-image"
+      description     = "Security hardened headless Chromium OCI Image"
+      required_checks = ["required"]
+      renovate        = { automerge_variable = "CHROMIUM_AUTOMERGE" }
+      template        = { owner = "divbast", repository = "oci-image-template" }
+      dhi             = true
+    }
+    changedetection = {
+      name            = "changedetection-oci-image"
+      description     = "Security hardened changedetection.io OCI Image"
+      required_checks = ["required"]
+      renovate        = { automerge_variable = "CHANGEDETECTION_AUTOMERGE" }
+      template        = { owner = "divbast", repository = "oci-image-template" }
+      dhi             = true
+    }
     pisati = {
       name            = "pisati"
       description     = "Pisati: a secure, minimalist, federated blogging platform"
