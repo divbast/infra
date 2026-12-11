@@ -77,6 +77,7 @@ locals {
       auto_init       = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "FRANKENPHP_AUTOMERGE" }
+      dhi             = true
     }
     oci_image_template = {
       name            = "oci-image-template"
