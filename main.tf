@@ -45,6 +45,7 @@ locals {
       description     = "Security hardened Baikal OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "BAIKAL_AUTOMERGE" }
+      dhi             = true
     }
     librespeed = {
       name            = "librespeed-oci-image"
@@ -52,6 +53,7 @@ locals {
       auto_init       = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "LIBRESPEED_AUTOMERGE" }
+      dhi             = true
     }
     ci = {
       name            = "ci"
