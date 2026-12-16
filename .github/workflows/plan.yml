@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # SPDX-FileCopyrightText: 2026 Aryan Ameri <github@aryan.ameri.coffee>
 
-# What a pull request would change, against live state.
+# What a pull request would change, against live state. It runs again in
+# the merge queue, on the queue's merged tree, so the plan that counts is
+# the one for what will land on main.
 name: plan
 
 on:
   pull_request:
+  merge_group:
 
 permissions: {}
 
@@ -53,8 +56,10 @@ jobs:
     steps:
       # A fork's PR gets no secrets and must never run with the org-admin
       # key. It fails here rather than skipping the job: a skipped job reports
-      # success, even as a required check, as if a plan had run.
+      # success, even as a required check, as if a plan had run. A queue ref
+      # is always this repository's, so only a pull request is checked.
       - name: Refuse a fork's pull request
+        if: github.event_name == 'pull_request'
         env:
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           THIS_REPO: ${{ github.repository }}
