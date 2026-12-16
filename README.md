@@ -14,10 +14,12 @@ daily drift run red.
 - `modules/organization`: org settings, Actions policy, workflow token
   defaults, the maintainers team.
 - `modules/repository`: one repository's baseline: public; merge commits
-  and squash only; signed commits, a PR and passing checks on the default
-  branch; tags guarded by two rulesets (below); Renovate's environment and
-  kill switch; and, for entries with `dhi = true`, the DHI login (secret
-  `DHI_TOKEN`, variable `DHI_USERNAME`).
+  and squash only; signed commits, a PR, passing checks, and for entries
+  with `merge_queue = true` a merge queue that tests each PR on top of
+  main, on the default branch; tags guarded by two rulesets (below);
+  Renovate's environment and kill switch; and, for entries with
+  `dhi = true`, the DHI login (secret `DHI_TOKEN`, variable
+  `DHI_USERNAME`).
 - `main.tf`: every repository, as one entry in `local.repositories`.
 - `modules/entries`: those entries as written. It fails the plan on an
   entry's own key that nothing reads, which conversion to the repository
@@ -69,8 +71,8 @@ that in the repo's settings, and the drift run stays red until they do.
 
 | Workflow | When | What |
 |---|---|---|
-| `ci` | every PR and push | every gate (`just lint`, through divbast/ci's `lint.yml`), no secrets |
-| `plan` | PRs from this repository | the plan against the live org, on the run's summary page |
+| `ci` | every PR, and in the merge queue | every gate (`just lint`, through divbast/ci's `lint.yml`), no secrets |
+| `plan` | PRs from this repository, and in the merge queue | the plan against the live org, on the run's summary page |
 | `apply` | push to main, or by hand | a fresh plan, applied, then `infra-settings` |
 | `drift` | daily, or by hand | red if a plan of main is not empty or a check fails |
 | `renovate` | daily, on merges, on CI or the plan finishing | updates, through divbast/ci's `renovate.yml`; a PR whose plan would change the org waits for a person once `plan-empty` is red |
@@ -151,6 +153,12 @@ gh variable set BAIKAL_AUTOMERGE --body disabled -R divbast/baikal-oci-image
 Any value but `enabled` stops merging from the next run. OpenTofu creates
 the variable and then leaves its value alone, so an apply never turns
 merging back on.
+
+PRs already in a merge queue still merge if they pass. To stop one:
+
+```sh
+gh api graphql -f query='mutation($id:ID!){dequeuePullRequest(input:{id:$id}){clientMutationId}}' -f id="$(gh pr view <N> -R divbast/<repo> --json id --jq .id)"
+```
 
 ## Setup, done once by hand
 

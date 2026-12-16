@@ -33,11 +33,27 @@ resource "github_repository_ruleset" "default_branch" {
       allowed_merge_methods           = ["merge", "squash"]
     }
 
+    dynamic "merge_queue" {
+      for_each = var.settings.merge_queue ? [1] : []
+
+      content {
+        merge_method                      = "SQUASH"
+        grouping_strategy                 = "ALLGREEN"
+        max_entries_to_build              = 1
+        min_entries_to_merge              = 1
+        max_entries_to_merge              = 5
+        min_entries_to_merge_wait_minutes = 0
+        check_response_timeout_minutes    = 360
+      }
+    }
+
     dynamic "required_status_checks" {
       for_each = length(var.settings.required_checks) > 0 ? [1] : []
 
       content {
-        strict_required_status_checks_policy = true
+        # The merge queue tests each PR on top of main, which is what
+        # "up to date" gave, so with the queue on the rule is dropped.
+        strict_required_status_checks_policy = !var.settings.merge_queue
 
         dynamic "required_check" {
           for_each = var.settings.required_checks

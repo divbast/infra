@@ -129,6 +129,35 @@ run "required_checks_come_from_actions" {
     condition     = alltrue([for c in github_repository_ruleset.default_branch.rules[0].required_status_checks[0].required_check : c.integration_id == 15368])
     error_message = "Each check must come from GitHub Actions, so nothing else can satisfy it."
   }
+  assert {
+    condition     = length(github_repository_ruleset.default_branch.rules[0].merge_queue) == 0
+    error_message = "Without merge_queue, the ruleset has no merge queue rule."
+  }
+}
+
+run "merge_queue_replaces_up_to_date" {
+  command = plan
+
+  variables {
+    settings = { description = "x", required_checks = ["required"], merge_queue = true }
+  }
+
+  assert {
+    condition = alltrue([
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].merge_method == "SQUASH",
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].grouping_strategy == "ALLGREEN",
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].max_entries_to_build == 1,
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].min_entries_to_merge == 1,
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].max_entries_to_merge == 5,
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].min_entries_to_merge_wait_minutes == 0,
+      github_repository_ruleset.default_branch.rules[0].merge_queue[0].check_response_timeout_minutes == 360,
+    ])
+    error_message = "The queue squashes, builds one entry at a time and waits up to 360 minutes for checks."
+  }
+  assert {
+    condition     = github_repository_ruleset.default_branch.rules[0].required_status_checks[0].strict_required_status_checks_policy == false
+    error_message = "The queue tests each PR on top of main, so the up-to-date rule is dropped."
+  }
 }
 
 run "no_checks_no_status_rule" {

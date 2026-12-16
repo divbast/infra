@@ -35,6 +35,10 @@ variable "settings" {
     # Job names whose checks must pass before a PR merges. Empty for a repo
     # with no CI.
     required_checks = optional(list(string), ["required"])
+    # Put the default branch behind a merge queue, which replaces the
+    # up-to-date rule. It exists only for the rollout: once every entry
+    # sets it, it becomes the baseline.
+    merge_queue = optional(bool, false)
     # App IDs of the GitHub Apps that may create tags here. Moving or
     # deleting a tag stays with org admins whatever is listed.
     tag_creator_app_ids = optional(list(number), [])
