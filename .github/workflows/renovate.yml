@@ -43,7 +43,7 @@ permissions: {}
 jobs:
   renovate:
     name: renovate
-    uses: divbast/ci/.github/workflows/renovate.yml@cb12dfb337e17f465979eb2d89a934845cabc10d # v7.9.0
+    uses: divbast/ci/.github/workflows/renovate.yml@0a4dce22208d0b79c1737adb6cbc4b080977746c # v7.10.0
     with:
       automerge: ${{ vars.INFRA_AUTOMERGE == 'enabled' }}
     # The App's key lives in this repository's `renovate` environment, and a
