@@ -54,6 +54,7 @@ locals {
       required_checks = ["required"]
       renovate        = { automerge_variable = "LIBRESPEED_AUTOMERGE" }
       dhi             = true
+      merge_queue     = true
     }
     ci = {
       name            = "ci"
