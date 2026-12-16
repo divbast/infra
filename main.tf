@@ -38,13 +38,15 @@ locals {
       description = "divbast's profile and community health defaults"
       auto_init   = true
       # GitHub reserves variable names starting with GITHUB_.
-      renovate = { automerge_variable = "DOTGITHUB_AUTOMERGE" }
+      renovate    = { automerge_variable = "DOTGITHUB_AUTOMERGE" }
+      merge_queue = true
     }
     baikal = {
       name            = "baikal-oci-image"
       description     = "Security hardened Baikal OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "BAIKAL_AUTOMERGE" }
+      merge_queue     = true
       dhi             = true
     }
     librespeed = {
@@ -62,6 +64,7 @@ locals {
       auto_init       = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "CI_AUTOMERGE" }
+      merge_queue     = true
       # Every green merge to main is released as vX.Y.Z by the Renovate App,
       # from the main-only renovate environment, and callers pin those.
       tag_creator_app_ids = [local.renovate_app_id]
@@ -73,6 +76,7 @@ locals {
       auto_init       = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "RENOVATE_CONFIG_AUTOMERGE" }
+      merge_queue     = true
     }
     frankenphp = {
       name            = "frankenphp"
@@ -80,6 +84,7 @@ locals {
       auto_init       = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "FRANKENPHP_AUTOMERGE" }
+      merge_queue     = true
       dhi             = true
     }
     oci_image_template = {
@@ -89,6 +94,7 @@ locals {
       is_template     = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "OCI_IMAGE_TEMPLATE_AUTOMERGE" }
+      merge_queue     = true
       dhi             = true
     }
     writefreely = {
@@ -96,6 +102,7 @@ locals {
       description     = "Security hardened WriteFreely OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "WRITEFREELY_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -104,6 +111,7 @@ locals {
       description     = "Security hardened Prowlarr OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "PROWLARR_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -112,6 +120,7 @@ locals {
       description     = "Security hardened Sonarr OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "SONARR_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -120,6 +129,7 @@ locals {
       description     = "Security hardened Lidarr OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "LIDARR_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -128,6 +138,7 @@ locals {
       description     = "Security hardened Radarr OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "RADARR_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -136,6 +147,7 @@ locals {
       description     = "Security hardened SABnzbd OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "SABNZBD_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -144,6 +156,7 @@ locals {
       description     = "Security hardened Calibre and Calibre-Web OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "CALIBRE_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -153,6 +166,7 @@ locals {
       auto_init       = true
       required_checks = ["required"]
       renovate        = { automerge_variable = "NATIVE_TOOLS_AUTOMERGE" }
+      merge_queue     = true
       dhi             = true
     }
     bazarr = {
@@ -160,6 +174,7 @@ locals {
       description     = "Security hardened Bazarr OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "BAZARR_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -168,6 +183,7 @@ locals {
       description     = "Security hardened Seerr OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "SEERR_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -176,6 +192,7 @@ locals {
       description     = "Security hardened headless Chromium OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "CHROMIUM_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
@@ -184,6 +201,7 @@ locals {
       description     = "Security hardened changedetection.io OCI Image"
       required_checks = ["required"]
       renovate        = { automerge_variable = "CHANGEDETECTION_AUTOMERGE" }
+      merge_queue     = true
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
