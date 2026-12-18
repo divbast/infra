@@ -25,6 +25,7 @@ locals {
       name            = "infra"
       description     = "OpenTofu for the divbast organisation"
       required_checks = ["required", "plan"]
+      merge_queue     = true
       renovate        = { automerge_variable = "INFRA_AUTOMERGE" }
       # Their secrets are set by hand: OpenTofu would need its own key as
       # an input to manage the credentials it runs with.
