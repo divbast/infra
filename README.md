@@ -14,9 +14,9 @@ daily drift run red.
 - `modules/organization`: org settings, Actions policy, workflow token
   defaults, the maintainers team.
 - `modules/repository`: one repository's baseline: public; merge commits
-  and squash only; signed commits, a PR, passing checks, and for entries
-  with `merge_queue = true` a merge queue that tests each PR on top of
-  main, on the default branch; tags guarded by two rulesets (below);
+  and squash only; on the default branch, signed commits, a PR, passing
+  checks and, for entries with `merge_queue = true`, a merge queue that
+  tests each PR on top of main; tags guarded by two rulesets (below);
   Renovate's environment and kill switch; and, for entries with
   `dhi = true`, the DHI login (secret `DHI_TOKEN`, variable
   `DHI_USERNAME`).
