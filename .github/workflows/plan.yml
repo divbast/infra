@@ -158,3 +158,14 @@ jobs:
             echo 'the plan changes the org; this PR waits for a person' >&2
             exit 1
           fi
+
+  # A pull request whose plan fails in the merge queue gets a failing commit
+  # status, so Renovate does not queue it again unchanged.
+  merge-queue:
+    name: merge-queue
+    needs: [plan]
+    if: always() && github.event_name == 'merge_group' && needs.plan.result == 'failure'
+    uses: divbast/ci/.github/workflows/merge-queue.yml@e8711a5d1cd3bda1acbeca4af9b4d6a721b615ba # v7.14.0
+    permissions:
+      statuses: write # set the failing status on the pull request's head commit
+      pull-requests: read # read that commit from the pull request number
