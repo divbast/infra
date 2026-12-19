@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2026 Aryan Ameri <github@aryan.ameri.coffee>
 
 # Renovate for this repository, through divbast/ci's renovate.yml. Renovate
-# merges its own pull requests only while the repository variable
-# INFRA_AUTOMERGE is `enabled`, compared without regard to case. Unset,
-# empty or anything else turns automerge off from the next run.
+# adds its own pull requests to the merge queue only while the repository
+# variable INFRA_AUTOMERGE is `enabled`, compared without regard to case.
+# Unset, empty or anything else turns automerge off from the next run.
 #
 # Here a pull request whose plan would change the org waits for a person
 # once plan.yml's plan-empty check is red.
@@ -20,18 +20,17 @@ on:
   # A tick on the Dependency Dashboard takes effect now, not tomorrow.
   issues:
     types: [edited]
-  # Every merge. A merge leaves every other open PR tested against an older
-  # main, or conflicting with the new one, and GitHub re-runs nothing when a
-  # base moves. The preset's rebaseWhen has Renovate rebase each of them on
-  # its next run, so CI tests them again; this makes that run the next few
-  # minutes rather than the next morning.
+  # Every merge. A merge can leave open pull requests conflicting with the
+  # new main, and GitHub re-runs nothing when a base moves. This run rebases
+  # those and adds the pull requests that are newly green to the merge queue,
+  # within minutes rather than the next morning.
   push:
     branches: [main]
-  # CI or the plan finishing on one of Renovate's branches, so a green pull
-  # request merges now and the next follows, instead of each waiting for a
-  # morning. The job checks out nothing and runs nothing from the run that
-  # triggered it: Renovate reads only the default branch, so a fork's branch
-  # named renovate/* gains nothing by matching.
+  # CI or the plan finishing on one of Renovate's branches, which adds that
+  # pull request to the merge queue within minutes, instead of at the next
+  # morning's run. The job checks out nothing and runs nothing from the run
+  # that triggered it: Renovate reads only the default branch, so a fork's
+  # branch named renovate/* gains nothing by matching.
   workflow_run: # zizmor: ignore[dangerous-triggers] justified in the comment above
     workflows: [ci, plan]
     types: [completed]
