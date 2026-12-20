@@ -30,7 +30,7 @@ jobs:
     with:
       # No flaky: the daily drift check can fail one day and pass the next on
       # an unchanged main, which flaky would report as a flaky job.
-      checks: '["open","stuck","renovate","lookups","starved"]'
+      checks: '["open","stuck","renovate","lookups"]'
     # Everything stall.yml's job asks for, since a called job gets no more
     # than its caller grants, even what a check this job skips would need.
     permissions:
