@@ -15,7 +15,7 @@
 "aqua:suzuki-shunsuke/pinact" = "5.0.2"
 "pipx:reuse" = "6.3.0"
 
-"aqua:casey/just" = "1.59.0"
+"aqua:casey/just" = "1.60.0"
 
 [env]
 # The toolchain is the one pinned above, never one go.mod's toolchain line
