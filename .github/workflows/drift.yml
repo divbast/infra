@@ -17,7 +17,7 @@ permissions: {}
 # moves it.
 env:
   # renovate: datasource=github-releases depName=jdx/mise
-  MISE_VERSION: 2026.12.10
+  MISE_VERSION: 2026.12.14
 
 jobs:
   drift:
@@ -65,7 +65,7 @@ jobs:
         # Org-wide with the App's full permissions, which is what managing the
         # org takes; .github/zizmor.yml says why zizmor's github-app audit is
         # set aside here.
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.INFRA_APP_CLIENT_ID }}
           private-key: ${{ secrets.INFRA_APP_PRIVATE_KEY }}
