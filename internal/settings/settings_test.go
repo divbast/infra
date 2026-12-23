@@ -236,13 +236,12 @@ func TestApplyFailsOnAnUnreadableAnswer(t *testing.T) {
 	}
 }
 
-// TestApplyFailsWhenGitHubIsUnreachable closes the fake before the first
-// call.
+// TestApplyFailsWhenGitHubIsUnreachable points the client at an API that
+// refuses connections.
 func TestApplyFailsWhenGitHubIsUnreachable(t *testing.T) {
 	t.Parallel()
-	srv := httptest.NewServer(http.NotFoundHandler())
-	c := &settings.Client{API: srv.URL, Token: token, HTTP: srv.Client()}
-	srv.Close()
+	// Port 1 is never handed out as a free port, so a connection to it is refused
+	c := &settings.Client{API: "http://127.0.0.1:1", Token: token, HTTP: http.DefaultClient}
 	_, err := settings.Apply(t.Context(), c, "divbast", settings.Repos{All: []string{"one"}})
 	if err == nil {
 		t.Fatal("passes")
