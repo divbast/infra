@@ -164,7 +164,8 @@ var workflowChecks = []workflowCheck{
 			},
 			{
 				name: "plan.yml without its mise step", file: "plan.yml",
-				expr: `      - uses: jdx/mise-action@[0-9a-f]{40} # v\S+\n        with:\n          version: .*\n          install_args: ` + installArgs["plan.yml"].args + `\n`,
+				// Both tries: each starts at its uses: line, with the comment between.
+				expr: `      - uses: jdx/mise-action@[0-9a-f]{40} # v\S+\n(?:(?:      - uses: jdx/mise-action@\S+ # v\S+|        .*|      #.*)\n)+`,
 				want: dir + "plan.yml: no mise-action step",
 			},
 		},
