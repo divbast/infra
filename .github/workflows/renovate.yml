@@ -7,7 +7,8 @@
 # Unset, empty or anything else turns automerge off from the next run.
 #
 # Here a pull request whose plan would change the org waits for a person
-# once plan.yml's plan-empty check is red.
+# once plan.yml's plan-empty check is red. If the plan changes the org only
+# in the merge queue, plan.yml's plan job fails there instead.
 
 name: renovate
 
