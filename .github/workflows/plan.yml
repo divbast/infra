@@ -151,9 +151,26 @@ jobs:
             echo '</details>'
           } >> "${GITHUB_STEP_SUMMARY}"
 
+      # A plan that was empty on Renovate's PR can change the org by the time
+      # the PR is in the queue. The queue waits for required checks only, so
+      # the gate is a step of this job there. A queue run's actor is whoever
+      # queued the PR, and stays so on a re-run: a person who has read the
+      # plan can still queue Renovate's PR and merge it. zizmor warns that a
+      # bot's name as the actor can be faked: here it only adds a check.
+      - name: Fail when Renovate queued a plan that would change the org
+        if: github.event_name == 'merge_group' && github.actor == 'divbast-renovate[bot]' # zizmor: ignore[bot-conditions] justified in the comment above
+        env:
+          CHANGES: ${{ steps.plan.outputs.changes }}
+        run: |
+          if [ "${CHANGES}" != false ]; then
+            echo 'the plan changes the org; this PR waits for a person' >&2
+            exit 1
+          fi
+
   # Red when Renovate's PR would change the org, and the PR then waits for
   # a person. Not a required check: red stops Renovate, and a person can
-  # still read the plan and merge.
+  # still read the plan and merge. It runs on the PR only; in the merge
+  # queue, the plan job's last step does the same.
   plan-empty:
     name: plan-empty
     needs: [plan]
