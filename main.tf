@@ -215,6 +215,15 @@ locals {
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
+    invidious = {
+      name            = "invidious-oci-image"
+      description     = "Security hardened Invidious OCI Image"
+      required_checks = ["required"]
+      renovate        = { automerge_variable = "INVIDIOUS_AUTOMERGE" }
+      merge_queue     = true
+      template        = { owner = "divbast", repository = "oci-image-template" }
+      dhi             = true
+    }
     pisati = {
       name            = "pisati"
       description     = "Pisati: a secure, minimalist, federated blogging platform"
