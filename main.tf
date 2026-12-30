@@ -206,6 +206,15 @@ locals {
       template        = { owner = "divbast", repository = "oci-image-template" }
       dhi             = true
     }
+    postgres = {
+      name            = "postgres-oci-image"
+      description     = "Security hardened PostgreSQL OCI Image"
+      required_checks = ["required"]
+      renovate        = { automerge_variable = "POSTGRES_AUTOMERGE" }
+      merge_queue     = true
+      template        = { owner = "divbast", repository = "oci-image-template" }
+      dhi             = true
+    }
     pisati = {
       name            = "pisati"
       description     = "Pisati: a secure, minimalist, federated blogging platform"
