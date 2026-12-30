@@ -26,7 +26,7 @@ concurrency:
 jobs:
   stall:
     name: stall
-    uses: divbast/ci/.github/workflows/stall.yml@8d56ae022d9b35acd3cc13ec52c544ad29813763 # v9.44.0
+    uses: divbast/ci/.github/workflows/stall.yml@11ec134c83133847feb1f6e160e190600f3fed05 # v9.45.0
     with:
       # No flaky: the daily drift check can fail one day and pass the next on
       # an unchanged main, which flaky would report as a flaky job.
