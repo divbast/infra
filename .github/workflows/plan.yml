@@ -194,7 +194,7 @@ jobs:
     name: merge-queue
     needs: [plan]
     if: always() && github.event_name == 'merge_group' && needs.plan.result == 'failure'
-    uses: divbast/ci/.github/workflows/merge-queue.yml@8d56ae022d9b35acd3cc13ec52c544ad29813763 # v9.44.0
+    uses: divbast/ci/.github/workflows/merge-queue.yml@11ec134c83133847feb1f6e160e190600f3fed05 # v9.45.0
     permissions:
       statuses: write # set the failing status on the pull request's head commit
       pull-requests: read # read that commit from the pull request number
