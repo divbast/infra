@@ -75,7 +75,7 @@ that in the repo's settings, and the drift run stays red until they do.
 | `plan` | PRs from this repository, and in the merge queue | the plan against the live org, on the run's summary page |
 | `apply` | push to main, or by hand | a fresh plan, applied, then `infra-settings` |
 | `drift` | daily, or by hand | red if a plan of main is not empty or a check fails |
-| `renovate` | daily, on merges, on CI or the plan finishing | updates, through divbast/ci's `renovate.yml`; a PR whose plan would change the org waits for a person once `plan-empty` is red, or, if Renovate had already queued it, once `plan` fails in the merge queue |
+| `renovate` | every 6 hours, on merges, on CI or the plan finishing | updates, through divbast/ci's `renovate.yml`; a PR whose plan would change the org waits for a person once `plan-empty` is red, or, if Renovate had already queued it, once `plan` fails in the merge queue |
 | `stall` | daily, or by hand | red when updates stop flowing: a Renovate PR stuck or left open, or Renovate silent, through divbast/ci's `stall.yml` |
 
 `ci`, `renovate` and `stall` call divbast/ci's shared workflows, all at
