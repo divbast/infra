@@ -16,7 +16,7 @@ permissions: {}
 # moves it.
 env:
   # renovate: datasource=github-releases depName=jdx/mise
-  MISE_VERSION: 2026.12.22
+  MISE_VERSION: 2026.12.23
 
 jobs:
   apply:
@@ -51,7 +51,7 @@ jobs:
 
       # Only what this job runs: every other tool in mise.toml would be one
       # more download executing next to the admin token.
-      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+      - uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         id: mise
         continue-on-error: true
         with:
@@ -60,7 +60,7 @@ jobs:
       # mise trusts a 404 from mise-versions.jdx.dev, which can lag a new
       # release, and asks GitHub directly only with that off. The first try keeps
       # the mirror, which spares GitHub's API limit.
-      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+      - uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         if: steps.mise.outcome == 'failure'
         env:
           MISE_USE_VERSIONS_HOST: "false"
