@@ -53,12 +53,15 @@ resource "github_repository" "this" {
   }
 
   lifecycle {
-    # Every resource here but the extra environments is kept on GitHub
-    # when it leaves the config, for now: a repo is about to move to
-    # another organisation, which must find it with all its settings. An
-    # entry that turns dhi or renovate off meanwhile keeps its secrets on
-    # GitHub too. archive_on_destroy is the backstop if the repo is ever
-    # destroyed anyway.
+    # Removing a repo from the config forgets the repo itself rather than
+    # deleting it, but destroys every other resource this module made for
+    # it: its three rulesets, its environments and their deployment branch
+    # policies, Renovate's environment secret and variable and its
+    # kill-switch variable, the maintainers team's access, Dependabot
+    # alerts and the Dependabot security updates setting, and, for a dhi
+    # entry, its DHI_TOKEN secret and DHI_USERNAME variable.
+    # archive_on_destroy is the backstop if the repo is ever destroyed
+    # anyway.
     destroy = false
   }
 }
@@ -66,10 +69,6 @@ resource "github_repository" "this" {
 resource "github_repository_vulnerability_alerts" "this" {
   repository = github_repository.this.name
   enabled    = true
-
-  lifecycle {
-    destroy = false
-  }
 }
 
 resource "github_repository_dependabot_security_updates" "this" {
@@ -78,18 +77,10 @@ resource "github_repository_dependabot_security_updates" "this" {
   repository = github_repository_vulnerability_alerts.this.repository
   # Renovate does the updates.
   enabled = false
-
-  lifecycle {
-    destroy = false
-  }
 }
 
 resource "github_team_repository" "maintainers" {
   repository = github_repository.this.name
   team_id    = var.maintainers_team_id
   permission = "maintain"
-
-  lifecycle {
-    destroy = false
-  }
 }
