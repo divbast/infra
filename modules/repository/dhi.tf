@@ -11,6 +11,7 @@ resource "github_actions_secret" "dhi_token" {
   value       = var.dhi_token
 
   lifecycle {
+    destroy = false
     enabled = var.settings.dhi
     precondition {
       condition     = var.dhi_token != "" && var.dhi_username != ""
@@ -25,6 +26,7 @@ resource "github_actions_variable" "dhi_username" {
   value         = var.dhi_username
 
   lifecycle {
+    destroy = false
     enabled = var.settings.dhi
     precondition {
       condition     = var.dhi_token != "" && var.dhi_username != ""

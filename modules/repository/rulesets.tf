@@ -68,6 +68,10 @@ resource "github_repository_ruleset" "default_branch" {
       }
     }
   }
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 # Bypass is per ruleset, not per rule, so tags take two rulesets: an App
@@ -105,6 +109,10 @@ resource "github_repository_ruleset" "tag_creation" {
   rules {
     creation = true
   }
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 # A tag, once it exists, is moved or deleted by an org admin or not at all.
@@ -136,4 +144,8 @@ resource "github_repository_ruleset" "tag_update_deletion" {
   # tag_creation stays enforced mid-apply. A move the other way updates
   # tag_creation first: that apply needs this edge reversed.
   depends_on = [github_repository_ruleset.tag_creation]
+
+  lifecycle {
+    destroy = false
+  }
 }
