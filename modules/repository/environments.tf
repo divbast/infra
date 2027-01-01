@@ -45,7 +45,6 @@ resource "github_repository_environment" "renovate" {
   }
 
   lifecycle {
-    destroy = false
     enabled = local.renovate
   }
 }
@@ -58,7 +57,6 @@ resource "github_repository_environment_deployment_policy" "renovate" {
   depends_on = [github_repository_environment.renovate]
 
   lifecycle {
-    destroy = false
     enabled = local.renovate
   }
 }
@@ -72,7 +70,6 @@ resource "github_actions_environment_variable" "renovate_client_id" {
   depends_on = [github_repository_environment.renovate]
 
   lifecycle {
-    destroy = false
     enabled = local.renovate
   }
 }
@@ -86,7 +83,6 @@ resource "github_actions_environment_secret" "renovate_private_key" {
   depends_on = [github_repository_environment.renovate]
 
   lifecycle {
-    destroy = false
     enabled = local.renovate
   }
 }
@@ -98,7 +94,6 @@ resource "github_actions_variable" "automerge" {
   value         = "enabled"
 
   lifecycle {
-    destroy = false
     enabled = local.renovate
     # The kill switch is flipped by hand in an incident, and an apply must
     # never turn automerge back on. The one documented drift exception.
